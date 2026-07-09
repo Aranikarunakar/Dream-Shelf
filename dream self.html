@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamShelf – Where Every Book Begins a Dream</title>
+  <style>
+    /* =========================
+       DREAMSHELF - COLLEGE STYLE
+       Single file HTML/CSS/JS
+    ========================== */
+
+    :root{
+      --bg:#0b1630;
+      --bg-soft:#132448;
+      --card:#ffffff;
+      --text:#10203d;
+      --muted:#5f6e8a;
+      --gold:#d9b25f;
+      --gold-dark:#b88b33;
+      --line:#e8edf5;
+      --shadow:0 10px 30px rgba(8,18,40,.12);
+      --radius:18px;
+      --radius-sm:12px;
+      --transition:.3s ease;
+    }
+
+    body.light{
+      --bg:#f7f9fc;
+      --bg-soft:#eaf0fb;
+      --card:#ffffff;
+      --text:#12233f;
+      --muted:#66738a;
+      --gold:#c89b3c;
+      --gold-dark:#9f7420;
+      --line:#dbe3ef;
+      --shadow:0 10px 25px rgba(15,32,63,.08);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Century, Helvetica, sans-serif;
+      background: linear-gradient(180deg,var(--bg) 0%, #102246 100%);
+      color: var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    .container{
+      width:min(1180px,92%);
+      margin:auto;
+    }
+
+    .section{
+      padding:70px 0;
+    }
+
+    .section-title{
+      font-size:2rem;
+      color:#fff;
+      margin-bottom:10px;
+      letter-spacing:.3px;
+    }
+
+    body.light .section-title{
+      color:var(--text);
+    }
+
+    .section-subtitle{
+      color:#d9e2ff;
+      margin-bottom:30px;
+      font-size:.98rem;
+    }
+
+    body.light .section-subtitle{
+      color:var(--muted);
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .fade-in{
+      opacity:0;
+      transform:translateY(24px);
+      transition:.7s ease;
+    }
+
+    .fade-in.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Loader */
+    #loader{
+      position:fixed;
+      inset:0;
+      background:#081325;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:16px;
+      transition:.4s ease;
+    }
+
+    #loader.hide{
+      opacity:0;
+      visibility:hidden;
+    }
+
+    .loader-book{
+      width:56px;
+      height:44px;
+      border:3px solid var(--gold);
+      border-radius:6px;
+      position:relative;
+      animation:floatBook 1.4s ease-in-out infinite;
+    }
+
+    .loader-book::before{
+      content:"";
+      position:absolute;
+      top:-3px;
+      bottom:-3px;
+      left:50%;
+      width:3px;
+      background:var(--gold);
+    }
+
+    #loader p{
+      color:#fff;
+      font-size:1rem;
+      letter-spacing:.5px;
+    }
+
+    @keyframes floatBook{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+    }
+
+    /* Nav */
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter: blur(12px);
+      background:rgba(8,17,36,.82);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    body.light header{
+      background:rgba(255,255,255,.88);
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:78px;
+      gap:20px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#fff;
+      font-weight:700;
+      font-size:1.15rem;
+    }
+
+    body.light .logo{
+      color:var(--text);
+    }
+
+    .logo-mark{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),#f2d48c);
+      color:#16233f;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      box-shadow:0 6px 16px rgba(217,178,95,.35);
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      color:#e8efff;
+      font-size:.95rem;
+      flex-wrap:wrap;
+    }
+
+    body.light .nav-links{
+      color:var(--text);
+    }
+
+    .nav-links a{
+      transition:var(--transition);
+      position:relative;
+    }
+
+    .nav-links a:hover{
+      color:var(--gold);
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .mode-toggle,.menu-btn{
+      border:none;
+      cursor:pointer;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      background:#fff;
+      color:#12233f;
+      font-size:1rem;
+      box-shadow:var(--shadow);
+      transition:var(--transition);
+    }
+
+    .mode-toggle:hover,.menu-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .menu-btn{
+      display:none;
+    }
+
+    /* Hero */
+    .hero{
+      padding:80px 0 40px;
+      color:#fff;
+    }
+
+    .hero-wrap{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:3rem;
+      line-height:1.15;
+      margin-bottom:18px;
+    }
+
+    .hero-text p{
+      color:#dbe5ff;
+      max-width:640px;
+      margin-bottom:24px;
+      font-size:1.02rem;
+    }
+
+    body.light .hero-text p{
+      color:#44516b;
+    }
+
+    .hero-badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:22px;
+    }
+
+    .badge{
+      background:rgba(255,255,255,.12);
+      color:#fff;
+      padding:9px 14px;
+      border-radius:999px;
+      font-size:.9rem;
+      border:1px solid rgba(255,255,255,.15);
+    }
+
+    body.light .badge{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+
+    .search-box{
+      background:#fff;
+      border-radius:999px;
+      padding:10px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      box-shadow:var(--shadow);
+      max-width:760px;
+    }
+
+    .search-box input{
+      flex:1;
+      border:none;
+      outline:none;
+      font-size:1rem;
+      padding:10px 8px;
+      color:#12233f;
+      background:transparent;
+    }
+
+    .search-box button{
+      border:none;
+      background:linear-gradient(135deg,var(--gold),#efcd81);
+      color:#182846;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:700;
+      cursor:pointer;
+      transition:var(--transition);
+    }
+
+    .search-box button:hover{
+      transform:scale(1.03);
+    }
+
+    .hero-visual{
+      position:relative;
+      min-height:430px;
+    }
+
+    .visual-card{
+      position:absolute;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 20px 40px rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.08);
+      background:#fff;
+    }
+
+    .visual-main{
+      width:290px;
+      right:30px;
+      top:10px;
+    }
+
+    .visual-side{
+      width:190px;
+      left:20px;
+      top:100px;
+    }
+
+    .visual-bottom{
+      width:220px;
+      right:120px;
+      bottom:0;
+    }
+
+    .visual-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(9,18,40,.55),transparent 50%);
+    }
+
+    .visual-label{
+      position:absolute;
+      left:14px;
+      bottom:12px;
+      color:#fff;
+      font-weight:700;
+      font-size:.95rem;
+    }
+
+    /* Controls */
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin:28px 0 10px;
+    }
+
+    .filter-group{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:#fff;
+      padding:10px 14px;
+      border-radius:999px;
+      box-shadow:var(--shadow);
+    }
+
+    .filter-group label{
+      color:var(--muted);
+      font-size:.95rem;
+      white-space:nowrap;
+    }
+
+    .filter-group select{
+      border:none;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-size:.95rem;
+      cursor:pointer;
+    }
+
+    /* Book grid */
+    .book-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:22px;
+    }
+
+    .book-card{
+      background:#fff;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:var(--transition);
+      cursor:pointer;
+      position:relative;
+    }
+
+    .book-card:hover{
+      transform:translateY(-6px);
+    }
+
+    .book-image{
+      height:280px;
+      overflow:hidden;
+      background:#eef3fb;
+    }
+
+    .book-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .5s ease;
+    }
+
+    .book-card:hover .book-image img{
+      transform:scale(1.05);
+    }
+
+    .book-info{
+      padding:16px;
+    }
+
+    .book-title{
+      font-size:1rem;
+      color:var(--text);
+      margin-bottom:4px;
+      min-height:48px;
+    }
+
+    .book-author{
+      color:var(--muted);
+      font-size:.92rem;
+      margin-bottom:10px;
+    }
+
+    .book-meta{
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      align-items:center;
+      font-size:.86rem;
+      color:var(--muted);
+    }
+
+    .rating{
+      color:var(--gold-dark);
+      font-weight:700;
+    }
+
+    .fav-btn{
+      position:absolute;
+      top:12px;
+      right:12px;
+      border:none;
+      background:rgba(255,255,255,.92);
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      transition:var(--transition);
+      font-size:1rem;
+    }
+
+    .fav-btn.active{
+      color:#c5264a;
+    }
+
+    /* Details */
+    .details-wrap{
+      margin-top:26px;
+      display:none;
+    }
+
+    .details-wrap.show{
+      display:block;
+      animation:fadeUp .5s ease;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(15px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .details-card{
+      padding:24px;
+      display:grid;
+      grid-template-columns:320px 1fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    .details-cover{
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      background:#eef3fb;
+    }
+
+    .details-content h3{
+      font-size:2rem;
+      margin-bottom:8px;
+      color:var(--text);
+    }
+
+    .details-content .author-line{
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+
+    .detail-badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:20px;
+    }
+
+    .detail-badges span{
+      background:#f5f7fb;
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      font-size:.88rem;
+    }
+
+    .detail-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-bottom:22px;
+    }
+
+    .detail-item{
+      background:#fafbfd;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+    }
+
+    .detail-item strong{
+      display:block;
+      font-size:.86rem;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+
+    .detail-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      padding:13px 18px;
+      border-radius:999px;
+      font-weight:700;
+      transition:var(--transition);
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold),#f1d289);
+      color:#182846;
+    }
+
+    .btn-secondary{
+      background:#10203d;
+      color:#fff;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .summary-box,
+    .extra-box{
+      background:#fafbfd;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+      margin-bottom:16px;
+    }
+
+    .summary-box h4,
+    .extra-box h4{
+      margin-bottom:10px;
+      color:var(--text);
+    }
+
+    .summary-lines p{
+      margin-bottom:6px;
+      color:#30405d;
+      font-size:.96rem;
+    }
+
+    .extra-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+    }
+
+    /* Mini sections */
+    .mini-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+    }
+
+    .mini-card{
+      padding:20px;
+      min-height:180px;
+    }
+
+    .mini-card h3{
+      margin-bottom:10px;
+      color:var(--text);
+    }
+
+    .mini-card p,
+    .mini-card li{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .quote{
+      font-size:1.12rem;
+      font-style:italic;
+      color:var(--text);
+      margin-bottom:10px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-top:20px;
+    }
+
+    .stat-box{
+      background:#fff;
+      border-radius:18px;
+      padding:22px;
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+
+    .stat-box h4{
+      font-size:1.8rem;
+      color:var(--gold-dark);
+      margin-bottom:6px;
+    }
+
+    .stat-box p{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .progress-area{
+      background:#fff;
+      border-radius:18px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      margin-top:20px;
+    }
+
+    .progress-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+      color:var(--text);
+      font-weight:700;
+    }
+
+    .progress-bar{
+      width:100%;
+      height:14px;
+      background:#edf2fa;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress-fill{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,var(--gold),#f0cf83);
+      border-radius:999px;
+      transition:width .5s ease;
+    }
+
+    /* Footer */
+    footer{
+      background:#081325;
+      color:#d8e2fb;
+      padding:50px 0 30px;
+      margin-top:60px;
+    }
+
+    body.light footer{
+      background:#10203d;
+      color:#d8e2fb;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.2fr 1fr 1fr 1fr;
+      gap:24px;
+      margin-bottom:30px;
+    }
+
+    .footer-grid h4{
+      color:#fff;
+      margin-bottom:12px;
+    }
+
+    .footer-grid p,.footer-grid li{
+      color:#c6d1ea;
+      font-size:.94rem;
+      margin-bottom:8px;
+    }
+
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.12);
+      padding-top:20px;
+      text-align:center;
+      font-size:.92rem;
+      color:#b9c5e4;
+    }
+
+    /* Scroll Top */
+    #scrollTopBtn{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:46px;
+      height:46px;
+      border:none;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),#efcf86);
+      color:#16233f;
+      font-size:1.2rem;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      display:none;
+      z-index:999;
+    }
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .book-grid{grid-template-columns:repeat(4,1fr)}
+      .hero-wrap{grid-template-columns:1fr}
+      .hero-visual{min-height:380px}
+      .visual-main{right:80px}
+      .mini-grid{grid-template-columns:repeat(2,1fr)}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media (max-width:850px){
+      .nav-links{
+        position:absolute;
+        top:78px;
+        left:0;
+        right:0;
+        background:#0d1a36;
+        flex-direction:column;
+        align-items:flex-start;
+        padding:22px 5%;
+        display:none;
+      }
+
+      body.light .nav-links{
+        background:#fff;
+      }
+
+      .nav-links.open{
+        display:flex;
+      }
+
+      .menu-btn{
+        display:inline-grid;
+        place-items:center;
+      }
+
+      .book-grid{grid-template-columns:repeat(3,1fr)}
+      .details-card{grid-template-columns:1fr}
+      .detail-grid,.extra-grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width:640px){
+      .hero-text h1{font-size:2.2rem}
+      .search-box{flex-direction:column;border-radius:24px}
+      .search-box button,.search-box input{width:100%}
+      .book-grid{grid-template-columns:repeat(2,1fr)}
+      .mini-grid,.stats,.footer-grid{grid-template-columns:1fr}
+      .section{padding:56px 0}
+      .visual-main{width:220px;right:10px}
+      .visual-side{width:150px;left:0}
+      .visual-bottom{width:170px;right:70px}
+    }
+
+    @media (max-width:420px){
+      .book-grid{grid-template-columns:1fr}
+      .hero{padding-top:55px}
+      .logo span:last-child{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">
+          <span class="logo-mark">D</span>
+          <span>DreamShelf</span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#explore">Explore</a>
+          <a href="#categories">Categories</a>
+          <a href="#authors">Authors</a>
+          <a href="#favorites">Favorites</a>
+          <a href="#continue">Continue Reading</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="#profile">Profile</a>
+          <a href="#settings">Settings</a>
+        </div>
+
+        <div class="nav-actions">
+          <button class="mode-toggle" id="modeToggle" title="Dark / Light Mode">☀</button>
+          <button class="menu-btn" id="menuBtn" title="Menu">☰</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-wrap">
+      <div class="hero-text fade-in">
+        <div class="hero-badges">
+          <span class="badge">Fantasy Inspired Reading Space</span>
+          <span class="badge">Live Search</span>
+          <span class="badge">Continue Reading</span>
+        </div>
+        <h1>DreamShelf – Where Every Book Begins a Dream</h1>
+        <p>
+          Explore a calm digital library filled with timeless stories, bestselling ideas,
+          and thoughtful reading recommendations. Search, save favorites, continue your journey,
+          and discover books that feel magical on every screen.
+        </p>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search by title, author, genre, or category..." />
+          <button onclick="scrollToBooks()">Search Books</button>
+        </div>
+
+        <div class="controls">
+          <div class="filter-group">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+              <option value="all">All</option>
+              <option value="Self-Help">Self-Help</option>
+              <option value="Finance">Finance</option>
+              <option value="Productivity">Productivity</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="History">History</option>
+              <option value="Classic">Classic</option>
+              <option value="Philosophy">Philosophy</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-in">
+        <div class="visual-card visual-main">
+          <img loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg" alt="Harry Potter cover" />
+          <div class="visual-overlay"></div>
+          <div class="visual-label">Magical Worlds Await</div>
+        </div>
+        <div class="visual-card visual-side">
+          <img loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg" alt="The Hobbit cover" />
+          <div class="visual-overlay"></div>
+          <div class="visual-label">Classic Fantasy</div>
+        </div>
+        <div class="visual-card visual-bottom">
+          <img loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" alt="The Alchemist cover" />
+          <div class="visual-overlay"></div>
+          <div class="visual-label">Dream. Read. Grow.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Books -->
+  <section class="section" id="explore">
+    <div class="container">
+      <h2 class="section-title fade-in">Featured Books</h2>
+      <p class="section-subtitle fade-in">A carefully selected collection to inspire your next reading session.</p>
+      <div class="book-grid" id="featuredBooks"></div>
+      <div class="details-wrap" id="bookDetailsWrap">
+        <div class="card details-card" id="bookDetails"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Books -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title fade-in">Popular Books</h2>
+      <p class="section-subtitle fade-in">Readers on DreamShelf are loving these books right now.</p>
+      <div class="book-grid" id="popularBooks"></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" id="categories">
+    <div class="container">
+      <h2 class="section-title fade-in">Categories</h2>
+      <p class="section-subtitle fade-in">Browse books by mood, idea, and reading purpose.</p>
+      <div class="mini-grid fade-in">
+        <div class="card mini-card"><h3>Fantasy</h3><p>Magical journeys, legendary creatures, and unforgettable adventures.</p></div>
+        <div class="card mini-card"><h3>Self-Help</h3><p>Build better habits, purpose, and routines that improve daily life.</p></div>
+        <div class="card mini-card"><h3>Finance</h3><p>Learn wealth, money behavior, and long-term financial thinking.</p></div>
+        <div class="card mini-card"><h3>History & Ideas</h3><p>Understand humanity, culture, and how big ideas shape the world.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Continue Reading -->
+  <section class="section" id="continue">
+    <div class="container">
+      <h2 class="section-title fade-in">Continue Reading</h2>
+      <p class="section-subtitle fade-in">Pick up from where your last reading dream paused.</p>
+      <div class="book-grid" id="continueReadingBooks"></div>
+
+      <div class="progress-area fade-in">
+        <div class="progress-top">
+          <span>Reading Progress</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommended Books -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title fade-in">Recommended Books</h2>
+      <p class="section-subtitle fade-in">A balanced mix of imagination, discipline, money wisdom, and wonder.</p>
+      <div class="book-grid" id="recommendedBooks"></div>
+    </div>
+  </section>
+
+  <!-- Favorites -->
+  <section class="section" id="favorites">
+    <div class="container">
+      <h2 class="section-title fade-in">Your Favorites</h2>
+      <p class="section-subtitle fade-in">Saved books appear here using LocalStorage.</p>
+      <div class="book-grid" id="favoriteBooks"></div>
+    </div>
+  </section>
+
+  <!-- Recently Viewed + Authors -->
+  <section class="section" id="authors">
+    <div class="container">
+      <div class="mini-grid">
+        <div class="card mini-card fade-in">
+          <h3>Recently Viewed Books</h3>
+          <ul id="recentList">
+            <li>No recently viewed books yet.</li>
+          </ul>
+        </div>
+        <div class="card mini-card fade-in">
+          <h3>Popular Authors</h3>
+          <ul>
+            <li>Paulo Coelho</li>
+            <li>James Clear</li>
+            <li>J.K. Rowling</li>
+            <li>J.R.R. Tolkien</li>
+            <li>Yuval Noah Harari</li>
+          </ul>
+        </div>
+        <div class="card mini-card fade-in" id="profile">
+          <h3>Reader Profile</h3>
+          <p>Name: Dream Reader</p>
+          <p>Favorite Category: Fantasy</p>
+          <p>Books Saved: <span id="savedCount">0</span></p>
+          <p>Books Viewed: <span id="viewedCount">0</span></p>
+        </div>
+        <div class="card mini-card fade-in" id="settings">
+          <h3>Settings</h3>
+          <p>Dark/Light Mode available in the top navigation.</p>
+          <p>Favorites stay saved in your browser.</p>
+          <p>Continue reading updates when you press Start Reading.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote + Stats -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title fade-in">Daily Quote</h2>
+      <p class="section-subtitle fade-in">A little inspiration for your reading journey.</p>
+      <div class="card mini-card fade-in">
+        <p class="quote">“A reader lives a thousand lives before he dies. The man who never reads lives only one.”</p>
+        <p>– George R.R. Martin</p>
+      </div>
+
+      <h2 class="section-title fade-in" style="margin-top:42px;">Reading Statistics</h2>
+      <p class="section-subtitle fade-in">Simple stats to make the library feel alive and personal.</p>
+      <div class="stats fade-in">
+        <div class="stat-box"><h4 id="statBooks">10</h4><p>Total Books</p></div>
+        <div class="stat-box"><h4 id="statFavs">0</h4><p>Favorites</p></div>
+        <div class="stat-box"><h4 id="statViewed">0</h4><p>Recently Viewed</p></div>
+        <div class="stat-box"><h4 id="statCategories">7</h4><p>Categories</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title fade-in">Contact DreamShelf</h2>
+      <p class="section-subtitle fade-in">Made as a modern online reading website project with a clean and calm experience.</p>
+      <div class="mini-grid">
+        <div class="card mini-card fade-in">
+          <h3>Email</h3>
+          <p>hello@dreamshelf.demo</p>
+        </div>
+        <div class="card mini-card fade-in">
+          <h3>Support</h3>
+          <p>Available for readers who want a smoother digital shelf.</p>
+        </div>
+        <div class="card mini-card fade-in">
+          <h3>Library Hours</h3>
+          <p>Open all day, every day, for every dreamer.</p>
+        </div>
+        <div class="card mini-card fade-in">
+          <h3>Mission</h3>
+          <p>To make reading feel beautiful, organized, and welcoming.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>DreamShelf</h4>
+          <p>Where Every Book Begins a Dream. A fantasy-inspired digital reading library.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li>Featured Books</li>
+            <li>Popular Books</li>
+            <li>Categories</li>
+            <li>Recommended Reads</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li>Favorites</li>
+            <li>Continue Reading</li>
+            <li>Recently Viewed</li>
+            <li>Profile Settings</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Inspired By</h4>
+          <ul>
+            <li>Kindle</li>
+            <li>Google Books</li>
+            <li>Kobo</li>
+            <li>Goodreads</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 DreamShelf. Inspiring Readers,One page at a Time. All rights reserved.Made with LOVE for book lovers.
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" title="Go to top">↑</button>
+
+  <script>
+    // =============================
+    // DREAMSHELF JAVASCRIPT SECTION
+    // Simple and beginner-friendly
+    // =============================
+
+    // Book data array with exactly 10 books
+    const books = [
+      {
+        id: 1,
+        title: "The Alchemist",
+        author: "Paulo Coelho",
+        genre: "Adventure, Quest Fiction",
+        publisher: "HarperOne",
+        year: 1993,
+        isbn: "9780062315007",
+        language: "English",
+        pages: 208,
+        rating: 4.6,
+        readingTime: "5 hrs",
+        category: "Philosophy",
+        cover: "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
+        aboutAuthor: "Paulo Coelho is a Brazilian novelist known for spiritual and symbolic storytelling that connects personal dreams with universal meaning.",
+        characters: "Santiago, the crystal merchant, the Englishman, Fatima, the alchemist.",
+        themes: "Destiny, self-discovery, courage, faith, personal legend, meaningful travel.",
+        similar: "Siddhartha, Jonathan Livingston Seagull, The Little Prince",
+        readerRating: "4.6/5 from dreamers who love reflective journeys",
+        summary: [
+          "The Alchemist follows Santiago, a young shepherd who feels called toward a hidden treasure.",
+          "His journey begins with a recurring dream that refuses to leave his mind.",
+          "Instead of ignoring it, he chooses uncertainty over the comfort of the familiar.",
+          "Along the way, he meets people who test his patience, trust, and courage.",
+          "Every stop teaches him something about fear, hope, and listening closely to life.",
+          "The novel treats ordinary events as signs filled with quiet spiritual meaning.",
+          "Santiago slowly learns that true wisdom comes from attention and inner clarity.",
+          "The story blends travel, mystery, and simple philosophy in a very readable way.",
+          "Desert landscapes and chance encounters give the book a timeless, magical feeling.",
+          "The lesson is not only about reaching a destination but becoming someone new.",
+          "It speaks to readers who wonder whether their dreams are worth chasing.",
+          "The writing remains gentle, direct, and full of memorable symbolic moments.",
+          "The book encourages trust in the process even when outcomes feel unknown.",
+          "It reminds us that loss, delay, and difficulty may still serve a purpose.",
+          "In the end, it becomes a moving reflection on purpose and personal destiny."
+        ]
+      },
+      {
+        id: 2,
+        title: "Atomic Habits",
+        author: "James Clear",
+        genre: "Self-Help, Productivity",
+        publisher: "Avery",
+        year: 2018,
+        isbn: "9780735211292",
+        language: "English",
+        pages: 320,
+        rating: 4.8,
+        readingTime: "6 hrs",
+        category: "Self-Help",
+        cover: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+        aboutAuthor: "James Clear is a writer and speaker focused on habits, decision-making, and continuous improvement through small practical systems.",
+        characters: "Not a fictional story; the main focus is on the reader's daily behavior and habit systems.",
+        themes: "Consistency, discipline, identity, behavior change, improvement, systems.",
+        similar: "Deep Work, The Power of Habit, Tiny Habits",
+        readerRating: "4.8/5 among readers building better routines",
+        summary: [
+          "Atomic Habits explains how tiny actions can lead to remarkable long-term change.",
+          "The book argues that success is usually the result of systems, not sudden motivation.",
+          "James Clear breaks habits into simple parts that are easy to understand and apply.",
+          "He shows how environment can shape behavior more strongly than willpower alone.",
+          "Readers learn why making habits obvious and easy increases follow-through.",
+          "The book focuses on identity, asking who you become through repeated actions.",
+          "Instead of chasing perfection, it promotes steady progress and practical adjustments.",
+          "Many examples make the ideas feel useful for students, workers, and everyday readers.",
+          "Bad habits are examined with the same clarity as good habits are built.",
+          "The writing is clear, organized, and designed for immediate real-life use.",
+          "It encourages setting up routines that work even on low-energy days.",
+          "The main strength of the book is its simplicity and consistency of message.",
+          "Readers often finish it feeling that improvement is more manageable than expected.",
+          "Its advice applies to health, study, work, money, and personal discipline.",
+          "Overall, it is a motivating guide to building a better life one habit at a time."
+        ]
+      },
+      {
+        id: 3,
+        title: "Rich Dad Poor Dad",
+        author: "Robert T. Kiyosaki",
+        genre: "Personal Finance",
+        publisher: "Plata Publishing",
+        year: 1997,
+        isbn: "9781612680194",
+        language: "English",
+        pages: 336,
+        rating: 4.5,
+        readingTime: "6 hrs",
+        category: "Finance",
+        cover: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg",
+        aboutAuthor: "Robert T. Kiyosaki is an entrepreneur and author known for making financial literacy and asset-building ideas popular with a wide audience.",
+        characters: "The 'rich dad', the 'poor dad', and the author himself as a learner of money lessons.",
+        themes: "Financial literacy, assets, mindset, independence, entrepreneurship, wealth-building.",
+        similar: "The Psychology of Money, Think and Grow Rich, Your Money or Your Life",
+        readerRating: "4.5/5 from readers interested in money mindset",
+        summary: [
+          "Rich Dad Poor Dad compares two very different ways of thinking about money.",
+          "One father figure represents traditional security, while the other teaches financial strategy.",
+          "Through this contrast, the book explores how beliefs shape earning and spending habits.",
+          "It pushes readers to think beyond salary and consider ownership and assets.",
+          "The writing is conversational, making financial concepts feel less intimidating.",
+          "A major idea is that schools teach many subjects but often ignore money education.",
+          "The book encourages curiosity about investing, cash flow, and long-term freedom.",
+          "It also challenges assumptions about risk, debt, and what real wealth looks like.",
+          "Some ideas are broad, but they often spark helpful changes in mindset.",
+          "The message is less about getting rich quickly and more about thinking differently.",
+          "Readers are invited to observe how money works instead of simply working for it.",
+          "The storytelling style helps keep lessons memorable for beginners.",
+          "It remains especially popular among young adults starting to think about finance.",
+          "Its impact often comes from changing how readers define assets and opportunity.",
+          "Overall, it is an accessible introduction to financial awareness and independence."
+        ]
+      },
+      {
+        id: 4,
+        title: "The Psychology of Money",
+        author: "Morgan Housel",
+        genre: "Behavioral Finance",
+        publisher: "Harriman House",
+        year: 2020,
+        isbn: "9780857197689",
+        language: "English",
+        pages: 256,
+        rating: 4.7,
+        readingTime: "5 hrs",
+        category: "Finance",
+        cover: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+        aboutAuthor: "Morgan Housel is a finance writer known for explaining wealth, risk, and behavior with clarity, storytelling, and common sense.",
+        characters: "The book uses real-life examples and historical figures rather than fictional characters.",
+        themes: "Behavior, wealth, patience, luck, risk, decision-making, long-term thinking.",
+        similar: "Rich Dad Poor Dad, The Intelligent Investor, Atomic Habits",
+        readerRating: "4.7/5 from readers who enjoy thoughtful money lessons",
+        summary: [
+          "The Psychology of Money explores how emotions influence financial decisions more than formulas do.",
+          "Morgan Housel explains that money success often depends on behavior, not just knowledge.",
+          "Short chapters present memorable stories about wealth, luck, and human judgment.",
+          "The book shows how different people can make opposite choices and both feel reasonable.",
+          "It repeatedly reminds readers that personal finance is deeply personal.",
+          "Patience, humility, and consistency are presented as powerful financial tools.",
+          "The writing avoids heavy technical language and focuses on practical reflection.",
+          "Readers learn why keeping control over time can matter more than showing status.",
+          "The book also discusses how risk and uncertainty are permanent parts of life.",
+          "Its ideas help reduce comparison by emphasizing individual context and priorities.",
+          "Many lessons feel useful not only for money but for decision-making in general.",
+          "It encourages building enough rather than endlessly chasing more.",
+          "The overall tone is calm, wise, and grounded in real human behavior.",
+          "This makes the book especially appealing to readers new to finance.",
+          "In the end, it offers a thoughtful and mature view of wealth and satisfaction."
+        ]
+      },
+      {
+        id: 5,
+        title: "Deep Work",
+        author: "Cal Newport",
+        genre: "Productivity, Self-Improvement",
+        publisher: "Grand Central Publishing",
+        year: 2016,
+        isbn: "9781455586691",
+        language: "English",
+        pages: 304,
+        rating: 4.6,
+        readingTime: "6 hrs",
+        category: "Productivity",
+        cover: "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg",
+        aboutAuthor: "Cal Newport is a computer science professor and author who writes about focus, meaningful work, and life in a distracted world.",
+        characters: "Not fiction; it uses examples from professionals, thinkers, and creators.",
+        themes: "Focus, concentration, distraction, mastery, productivity, meaningful work.",
+        similar: "Atomic Habits, Essentialism, Digital Minimalism",
+        readerRating: "4.6/5 from focused readers and students",
+        summary: [
+          "Deep Work argues that focused concentration is becoming more valuable and more rare.",
+          "Cal Newport explains why distraction weakens both creativity and meaningful output.",
+          "The book defines deep work as the ability to focus without interruption on demanding tasks.",
+          "It contrasts this with shallow work, which feels busy but creates little lasting value.",
+          "Readers are shown practical ways to protect time and attention.",
+          "The advice is especially useful in a world full of notifications and quick scrolling.",
+          "Newport treats focus like a skill that can be trained through routine and effort.",
+          "He also connects deep work with craftsmanship and personal satisfaction.",
+          "The book encourages reducing noise so important thinking can happen more often.",
+          "Its message feels relevant to students, writers, coders, and knowledge workers.",
+          "The tone is disciplined but not impossible or unrealistic.",
+          "Examples help show how strong routines can produce better results over time.",
+          "Readers may begin to question how much of their schedule is truly meaningful.",
+          "The core lesson is simple: protect your mind if you want to do valuable work.",
+          "Overall, it is a sharp and practical guide to focus in a distracted age."
+        ]
+      },
+      {
+        id: 6,
+        title: "Ikigai",
+        author: "Héctor García and Francesc Miralles",
+        genre: "Self-Help, Philosophy",
+        publisher: "Penguin Life",
+        year: 2017,
+        isbn: "9780143130727",
+        language: "English",
+        pages: 208,
+        rating: 4.4,
+        readingTime: "4 hrs",
+        category: "Self-Help",
+        cover: "https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg",
+        aboutAuthor: "Héctor García and Francesc Miralles write about purpose, well-being, and everyday philosophy inspired by Japanese life practices.",
+        characters: "The book shares stories from real people, especially from Okinawa, rather than fictional characters.",
+        themes: "Purpose, longevity, simplicity, mindfulness, joy, balance, community.",
+        similar: "The Alchemist, Atomic Habits, The Little Prince",
+        readerRating: "4.4/5 from readers seeking calm and purpose",
+        summary: [
+          "Ikigai explores the Japanese idea of having a reason to wake up each morning.",
+          "The book connects purpose with health, routine, community, and simple joys.",
+          "It draws inspiration from Okinawan lifestyles known for longevity and balance.",
+          "Readers are encouraged to reflect on what feels meaningful and energizing.",
+          "The writing is calm and gentle, making the book easy to read in small sessions.",
+          "It values slow living, connection, and sustainable habits over constant pressure.",
+          "The book suggests that fulfillment often grows through consistency rather than drama.",
+          "Many ideas focus on movement, food, friendship, and staying mentally active.",
+          "Purpose is presented not as one giant answer but as something lived daily.",
+          "This makes the concept feel approachable instead of overwhelming.",
+          "The book invites readers to notice what naturally brings curiosity and peace.",
+          "It blends lifestyle advice with philosophical reflection in a simple way.",
+          "Some chapters feel like reminders to enjoy ordinary moments more deeply.",
+          "Readers who want less stress and more meaning often connect with its message.",
+          "Overall, it offers a soft and thoughtful guide to purposeful living."
+        ]
+      },
+      {
+        id: 7,
+        title: "Harry Potter and the Philosopher's Stone",
+        author: "J.K. Rowling",
+        genre: "Fantasy",
+        publisher: "Bloomsbury",
+        year: 1997,
+        isbn: "9780747532699",
+        language: "English",
+        pages: 223,
+        rating: 4.9,
+        readingTime: "7 hrs",
+        category: "Fantasy",
+        cover: "https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg",
+        aboutAuthor: "J.K. Rowling is a British author whose Harry Potter series introduced millions of readers to modern fantasy reading.",
+        characters: "Harry Potter, Hermione Granger, Ron Weasley, Albus Dumbledore, Hagrid, Draco Malfoy.",
+        themes: "Friendship, courage, identity, belonging, magic, good versus evil.",
+        similar: "The Hobbit, Percy Jackson, The Chronicles of Narnia",
+        readerRating: "4.9/5 from fantasy readers across generations",
+        summary: [
+          "This story begins with a lonely boy living an ordinary and unhappy life.",
+          "Everything changes when he discovers he belongs to a hidden magical world.",
+          "The journey into Hogwarts is filled with wonder, surprises, and new friendships.",
+          "Readers experience the joy of entering a place where mystery lives in every hallway.",
+          "Harry learns not only magic but also the meaning of loyalty and courage.",
+          "His friends become essential companions in moments of danger and discovery.",
+          "The novel balances warmth, humor, school life, and magical suspense beautifully.",
+          "Each chapter slowly reveals secrets about Harry's past and larger forces at work.",
+          "The world-building feels imaginative yet easy for new readers to follow.",
+          "It captures the excitement of finding where you truly belong.",
+          "Even small scenes carry a sense of enchantment and emotional comfort.",
+          "The villainous shadows remain present without overpowering the wonder.",
+          "At its heart, the book celebrates bravery in children facing the unknown.",
+          "It remains a favorite because it feels both magical and deeply human.",
+          "Overall, it is a timeless beginning to an unforgettable fantasy adventure."
+        ]
+      },
+      {
+        id: 8,
+        title: "The Hobbit",
+        author: "J.R.R. Tolkien",
+        genre: "Fantasy, Adventure",
+        publisher: "George Allen & Unwin",
+        year: 1937,
+        isbn: "9780547928227",
+        language: "English",
+        pages: 300,
+        rating: 4.8,
+        readingTime: "7 hrs",
+        category: "Fantasy",
+        cover: "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg",
+        aboutAuthor: "J.R.R. Tolkien was an English writer and scholar whose fantasy worlds became some of the most influential in literature.",
+        characters: "Bilbo Baggins, Gandalf, Thorin Oakenshield, Gollum, Smaug, the dwarves.",
+        themes: "Adventure, bravery, growth, greed, friendship, home, myth.",
+        similar: "Harry Potter, The Lord of the Rings, The Chronicles of Narnia",
+        readerRating: "4.8/5 from readers who love classic adventures",
+        summary: [
+          "The Hobbit follows Bilbo Baggins, a quiet hobbit who prefers comfort and routine.",
+          "His peaceful life changes when an unexpected adventure comes to his door.",
+          "What begins reluctantly grows into a journey across dangerous and wondrous places.",
+          "Bilbo travels with companions who each bring tension, humor, and purpose.",
+          "Along the way, he discovers courage he never believed he possessed.",
+          "The story mixes charm, suspense, and imagination with a strong sense of travel.",
+          "Creatures, riddles, mountains, and treasure make every stage feel memorable.",
+          "Tolkien's world feels rich and ancient, yet the story remains accessible.",
+          "Bilbo's personal growth is one of the most rewarding parts of the novel.",
+          "He becomes cleverer, braver, and more self-aware with every challenge.",
+          "The book also reflects on greed, loyalty, and the costs of ambition.",
+          "Its tone balances fairy-tale warmth with genuine danger and epic feeling.",
+          "Many readers love it as both a standalone adventure and a gateway to larger fantasy.",
+          "It celebrates the idea that unlikely people can shape great events.",
+          "Overall, it is a beloved classic filled with heart, danger, and discovery."
+        ]
+      },
+      {
+        id: 9,
+        title: "Sapiens",
+        author: "Yuval Noah Harari",
+        genre: "History, Anthropology",
+        publisher: "Harper",
+        year: 2015,
+        isbn: "9780062316097",
+        language: "English",
+        pages: 464,
+        rating: 4.7,
+        readingTime: "9 hrs",
+        category: "History",
+        cover: "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+        aboutAuthor: "Yuval Noah Harari is a historian and writer known for making large human history understandable and thought-provoking for modern readers.",
+        characters: "This is non-fiction and focuses on humanity as a whole rather than individual fictional characters.",
+        themes: "Human history, civilization, belief systems, power, culture, progress, society.",
+        similar: "Guns, Germs, and Steel, Homo Deus, The Psychology of Money",
+        readerRating: "4.7/5 from readers curious about humanity",
+        summary: [
+          "Sapiens tells the story of how humans rose from one species among many to dominate the planet.",
+          "It covers major turning points in human history through a broad and ambitious lens.",
+          "Harari discusses language, myths, agriculture, empire, science, and modern systems.",
+          "The book asks why humans cooperate at such large scales compared to other animals.",
+          "It challenges readers to think about civilization as a set of shared stories.",
+          "Complex topics are presented in an engaging and accessible narrative style.",
+          "The tone is often provocative, encouraging readers to question familiar assumptions.",
+          "Rather than only listing events, it focuses on patterns and consequences.",
+          "Readers may reflect on progress, suffering, power, and what counts as success.",
+          "The book connects ancient changes with modern life in surprising ways.",
+          "It is especially strong at making history feel relevant to today's world.",
+          "Harari's ideas may not always be unquestioned, but they are consistently stimulating.",
+          "The scale of the book gives readers a rare sense of humanity's long journey.",
+          "It can change how people think about culture, economy, and identity.",
+          "Overall, it is a bold and fascinating exploration of our shared species story."
+        ]
+      },
+      {
+        id: 10,
+        title: "The Little Prince",
+        author: "Antoine de Saint-Exupéry",
+        genre: "Classic, Fable",
+        publisher: "Reynal & Hitchcock",
+        year: 1943,
+        isbn: "9780156012195",
+        language: "English",
+        pages: 96,
+        rating: 4.8,
+        readingTime: "2 hrs",
+        category: "Classic",
+        cover: "https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg",
+        aboutAuthor: "Antoine de Saint-Exupéry was a French writer and aviator whose poetic storytelling continues to touch both children and adults.",
+        characters: "The Little Prince, the narrator, the fox, the rose, the king, the lamplighter.",
+        themes: "Innocence, love, loneliness, imagination, responsibility, human nature.",
+        similar: "The Alchemist, Ikigai, Jonathan Livingston Seagull",
+        readerRating: "4.8/5 from readers who love emotional classics",
+        summary: [
+          "The Little Prince is a gentle and poetic story told through simple but powerful encounters.",
+          "A pilot meets a mysterious young prince whose questions reveal deep truths about life.",
+          "As the prince shares memories of his travels, the story unfolds like a quiet dream.",
+          "Each planet he visits reflects a different kind of adult behavior and misunderstanding.",
+          "The book speaks about love, loneliness, and what truly matters in human connection.",
+          "Its childlike tone hides ideas that often feel even stronger to adult readers.",
+          "The relationship between the prince and his rose is especially moving and symbolic.",
+          "The fox offers one of the book's most memorable lessons about care and meaning.",
+          "The writing is short, clear, and filled with emotional depth.",
+          "It invites readers to value sincerity over pride and imagination over emptiness.",
+          "The story encourages seeing with the heart instead of appearances alone.",
+          "Despite its simplicity, it leaves room for reflection long after reading.",
+          "Many readers return to it at different ages and discover something new each time.",
+          "Its beauty lies in how softly it speaks while saying something important.",
+          "Overall, it is a timeless classic about wonder, tenderness, and human truth."
+        ]
+      }
+    ];
+
+    // Select elements
+    const featuredBooksContainer = document.getElementById("featuredBooks");
+    const popularBooksContainer = document.getElementById("popularBooks");
+    const recommendedBooksContainer = document.getElementById("recommendedBooks");
+    const continueReadingBooksContainer = document.getElementById("continueReadingBooks");
+    const favoriteBooksContainer = document.getElementById("favoriteBooks");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const bookDetailsWrap = document.getElementById("bookDetailsWrap");
+    const bookDetails = document.getElementById("bookDetails");
+    const recentList = document.getElementById("recentList");
+    const progressFill = document.getElementById("progressFill");
+    const progressPercent = document.getElementById("progressPercent");
+    const savedCount = document.getElementById("savedCount");
+    const viewedCount = document.getElementById("viewedCount");
+    const statFavs = document.getElementById("statFavs");
+    const statViewed = document.getElementById("statViewed");
+    const modeToggle = document.getElementById("modeToggle");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    // Local storage keys
+    const favoriteKey = "dreamShelfFavorites";
+    const recentKey = "dreamShelfRecent";
+    const continueKey = "dreamShelfContinue";
+    const themeKey = "dreamShelfTheme";
+
+    // Get local storage data
+    let favoriteIds = JSON.parse(localStorage.getItem(favoriteKey)) || [];
+    let recentIds = JSON.parse(localStorage.getItem(recentKey)) || [];
+    let continueReadingId = JSON.parse(localStorage.getItem(continueKey)) || null;
+
+    // Function to create book card HTML
+    function createBookCard(book){
+      const isFavorite = favoriteIds.includes(book.id);
+      return `
+        <div class="book-card fade-in" onclick="showBookDetails(${book.id})">
+          <button class="fav-btn ${isFavorite ? "active" : ""}" onclick="event.stopPropagation(); toggleFavorite(${book.id})" title="Add to Favorites">
+            ${isFavorite ? "♥" : "♡"}
+          </button>
+          <div class="book-image">
+            <img loading="lazy" src="${book.cover}" alt="${book.title} cover" />
+          </div>
+          <div class="book-info">
+            <h3 class="book-title">${book.title}</h3>
+            <p class="book-author">by ${book.author}</p>
+            <div class="book-meta">
+              <span>${book.category}</span>
+              <span class="rating">★ ${book.rating}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Function to render multiple book sections
+    function renderBookSections(){
+      const searchValue = searchInput.value.toLowerCase().trim();
+      const selectedCategory = categoryFilter.value;
+
+      const filteredBooks = books.filter(book => {
+        const matchesSearch =
+          book.title.toLowerCase().includes(searchValue) ||
+          book.author.toLowerCase().includes(searchValue) ||
+          book.genre.toLowerCase().includes(searchValue) ||
+          book.category.toLowerCase().includes(searchValue);
+
+        const matchesCategory =
+          selectedCategory === "all" || book.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      // Featured books
+      featuredBooksContainer.innerHTML = filteredBooks.slice(0,5).map(createBookCard).join("");
+
+      // Popular books
+      popularBooksContainer.innerHTML = books.slice(5,10).map(createBookCard).join("");
+
+      // Recommended books
+      recommendedBooksContainer.innerHTML = [books[1], books[4], books[6], books[8], books[9]].map(createBookCard).join("");
+
+      // Continue reading section
+      let continueBooks = [];
+      if(continueReadingId){
+        const currentBook = books.find(book => book.id === continueReadingId);
+        if(currentBook) continueBooks.push(currentBook);
+      }
+      if(continueBooks.length === 0){
+        continueBooks = [books[0], books[6], books[9]];
+      }
+      continueReadingBooksContainer.innerHTML = continueBooks.map(createBookCard).join("");
+
+      // Favorites section
+      const favoriteBooks = books.filter(book => favoriteIds.includes(book.id));
+      if(favoriteBooks.length > 0){
+        favoriteBooksContainer.innerHTML = favoriteBooks.map(createBookCard).join("");
+      }else{
+        favoriteBooksContainer.innerHTML = `
+          <div class="card mini-card" style="grid-column:1/-1;">
+            <h3>No favorites yet</h3>
+            <p>Click the heart icon on any book card to save it here.</p>
+          </div>
+        `;
+      }
+
+      updateFadeIn();
+      updateStats();
+    }
+
+    // Function to show book details dynamically
+    function showBookDetails(bookId){
+      const selectedBook = books.find(book => book.id === bookId);
+      if(!selectedBook) return;
+
+      bookDetails.innerHTML = `
+        <div class="details-cover">
+          <img loading="lazy" src="${selectedBook.cover}" alt="${selectedBook.title} large cover" />
+        </div>
+        <div class="details-content">
+          <h3>${selectedBook.title}</h3>
+          <p class="author-line">by ${selectedBook.author}</p>
+
+          <div class="detail-badges">
+            <span>${selectedBook.category}</span>
+            <span>${selectedBook.genre}</span>
+            <span>★ ${selectedBook.rating}</span>
+            <span>${selectedBook.readingTime}</span>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-item"><strong>Publisher</strong>${selectedBook.publisher}</div>
+            <div class="detail-item"><strong>Publication Year</strong>${selectedBook.year}</div>
+            <div class="detail-item"><strong>ISBN</strong>${selectedBook.isbn}</div>
+            <div class="detail-item"><strong>Language</strong>${selectedBook.language}</div>
+            <div class="detail-item"><strong>Number of Pages</strong>${selectedBook.pages}</div>
+            <div class="detail-item"><strong>Category</strong>${selectedBook.category}</div>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn btn-primary" onclick="startReading(${selectedBook.id})">Start Reading</button>
+            <button class="btn btn-secondary" onclick="toggleFavorite(${selectedBook.id})">Add to Favorites</button>
+          </div>
+
+          <div class="summary-box">
+            <h4>Spoiler-Free Summary</h4>
+            <div class="summary-lines">
+              ${selectedBook.summary.map(line => `<p>${line}</p>`).join("")}
+            </div>
+          </div>
+
+          <div class="extra-grid">
+            <div class="extra-box">
+              <h4>About the Author</h4>
+              <p>${selectedBook.aboutAuthor}</p>
+            </div>
+            <div class="extra-box">
+              <h4>Main Characters</h4>
+              <p>${selectedBook.characters}</p>
+            </div>
+            <div class="extra-box">
+              <h4>Themes</h4>
+              <p>${selectedBook.themes}</p>
+            </div>
+            <div class="extra-box">
+              <h4>Similar Books</h4>
+              <p>${selectedBook.similar}</p>
+            </div>
+            <div class="extra-box" style="grid-column:1/-1;">
+              <h4>Reader Rating</h4>
+              <p>${selectedBook.readerRating}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Show details section
+      bookDetailsWrap.classList.add("show");
+
+      // Add to recent viewed list
+      addToRecent(selectedBook.id);
+
+      // Smoothly scroll to details
+      bookDetailsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Function to toggle favorite books
+    function toggleFavorite(bookId){
+      if(favoriteIds.includes(bookId)){
+        favoriteIds = favoriteIds.filter(id => id !== bookId);
+      }else{
+        favoriteIds.push(bookId);
+      }
+      localStorage.setItem(favoriteKey, JSON.stringify(favoriteIds));
+      renderBookSections();
+    }
+
+    // Function to add recent viewed books
+    function addToRecent(bookId){
+      recentIds = recentIds.filter(id => id !== bookId);
+      recentIds.unshift(bookId);
+      recentIds = recentIds.slice(0,5);
+      localStorage.setItem(recentKey, JSON.stringify(recentIds));
+      renderRecentBooks();
+      updateStats();
+    }
+
+    // Render recent viewed books
+    function renderRecentBooks(){
+      if(recentIds.length === 0){
+        recentList.innerHTML = "<li>No recently viewed books yet.</li>";
+        return;
+      }
+
+      const recentBooks = recentIds.map(id => books.find(book => book.id === id)).filter(Boolean);
+      recentList.innerHTML = recentBooks.map(book => `<li>${book.title} by ${book.author}</li>`).join("");
+    }
+
+    // Start reading feature
+    function startReading(bookId){
+      continueReadingId = bookId;
+      localStorage.setItem(continueKey, JSON.stringify(continueReadingId));
+
+      // fake progress for simple demo
+      const selectedBook = books.find(book => book.id === bookId);
+      const randomProgress = Math.floor(Math.random() * 61) + 30;
+      progressFill.style.width = randomProgress + "%";
+      progressPercent.textContent = randomProgress + "%";
+
+      renderBookSections();
+
+      if(selectedBook){
+        alert("You started reading: " + selectedBook.title);
+      }
+    }
+
+    // Update reading stats
+    function updateStats(){
+      savedCount.textContent = favoriteIds.length;
+      viewedCount.textContent = recentIds.length;
+      statFavs.textContent = favoriteIds.length;
+      statViewed.textContent = recentIds.length;
+    }
+
+    // Scroll to book section
+    function scrollToBooks(){
+      document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Mobile menu toggle
+    menuBtn.addEventListener("click", function(){
+      navLinks.classList.toggle("open");
+    });
+
+    // Close mobile menu after clicking a link
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    // Search and filter events
+    searchInput.addEventListener("input", renderBookSections);
+    categoryFilter.addEventListener("change", renderBookSections);
+
+    // Theme toggle
+    function applyTheme(){
+      const savedTheme = localStorage.getItem(themeKey);
+      if(savedTheme === "light"){
+        document.body.classList.add("light");
+        modeToggle.textContent = "🌙";
+      }else{
+        document.body.classList.remove("light");
+        modeToggle.textContent = "☀";
+      }
+    }
+
+    modeToggle.addEventListener("click", function(){
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      localStorage.setItem(themeKey, isLight ? "light" : "dark");
+      modeToggle.textContent = isLight ? "🌙" : "☀";
+    });
+
+    // Fade in on scroll
+    function updateFadeIn(){
+      const fadeElements = document.querySelectorAll(".fade-in");
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add("show");
+          }
+        });
+      }, { threshold: 0.1 });
+
+      fadeElements.forEach(element => observer.observe(element));
+    }
+
+    // Scroll top button
+    window.addEventListener("scroll", function(){
+      if(window.scrollY > 300){
+        scrollTopBtn.style.display = "block";
+      }else{
+        scrollTopBtn.style.display = "none";
+      }
+    });
+
+    scrollTopBtn.addEventListener("click", function(){
+      window.scrollTo({ top:0, behavior:"smooth" });
+    });
+
+    // Loader
+    window.addEventListener("load", function(){
+      setTimeout(() => {
+        document.getElementById("loader").classList.add("hide");
+      }, 900);
+    });
+
+    // Initialize app
+    function initializeDreamShelf(){
+      applyTheme();
+      renderBookSections();
+      renderRecentBooks();
+      updateStats();
+
+      // Initial progress if continue reading exists
+      if(continueReadingId){
+        progressFill.style.width = "62%";
+        progressPercent.textContent = "62%";
+      }else{
+        progressFill.style.width = "18%";
+        progressPercent.textContent = "18%";
+      }
+
+      // Show first book details by default
+      showBookDetails(1);
+    }
+
+    initializeDreamShelf();
+  </script>
+</body>
+</html>
